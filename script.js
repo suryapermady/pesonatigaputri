@@ -26,8 +26,7 @@ const menu = [
     { id: 11, nama: "Jus Alpukat", harga: 10000 },
     { id: 12, nama: "Pop Ice", harga: 5000 },
     { id: 13, nama: "Kopi", harga: 4000 },
-    { id: 14, nama: "Teh Botol make es", harga: 6000 },
-    { id: 15, nama: "Kerupuk putih", harga: 1000 }
+    { id: 14, nama: "Teh Botol make es", harga: 6000 }
 ];
 
 // MENYIMPAN PESANAN
@@ -299,20 +298,20 @@ function resetPesanan() {
 // ==========================================
 
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzITPhPB59RE6IEYUyz2jmhgOlDd7B8BXifXuc94_SpXUtgH3y5e86roSD7LTEcZrP-/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKbGEUKruHFW8M2llCXSYjO5dF8WvIoA8g74d4JgjYSoEzAjpR66zI80jhArD82IFE/exec";
 
 async function simpanPesanan() {
 
   const data = {
-    namaPelanggan: document.getElementById("namaPelanggan").value,
-    daftarMenu: document.getElementById("daftarMenu").value,
+    nama: document.getElementById("namaPelanggan").value,
+    menu: document.getElementById("daftarMenu").value,
     rincianPesanan: document.getElementById("rincianPesanan").value,
     totalHarga: document.getElementById("totalHarga").value,
     jam: document.getElementById("jam").value,
     tanggal: document.getElementById("tanggal").value
   };
 
- 
+
 
   try {
     await fetch(SCRIPT_URL, {
@@ -505,6 +504,7 @@ function cetakStruk() {
                 <h2>TOTAL: ${rupiah(total)}</h2>
 
             </div>
+            <p>ꜱɪʟᴀᴋᴀɴ ʙᴀᴡᴀ ꜱᴛʀᴜᴋ ᴜɴᴛᴜᴋ ᴍᴇʟᴀᴋᴜᴋᴀɴ ᴘᴇᴍʙᴀʏᴀʀᴀɴ
             <p>Menerima pesanan : 📞 +62 823-1926-1283</p>
             <p>Terima kasih telah menikmatinya ❤️</p>
 
