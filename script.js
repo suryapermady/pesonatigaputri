@@ -1,6 +1,6 @@
 
 // ==========================================
-// BASO PESONA TIGA PUTRI
+// BAKSO PESONA TIGA PUTRI
 // SISTEM KASIR DAN PEMESANAN
 // ==========================================
 
@@ -15,10 +15,10 @@ const alamatKedai =
 const menu = [
     { id: 1, nama: "Bakso Urat Biasa", harga: 12000 },
     { id: 2, nama: "Bakso Urat Double", harga: 17000 },
-    { id: 3, nama: "Baso Urat + Ceker", harga: 15000 },
-    { id: 4, nama: "Baso Urat + Cincang", harga: 15000 },
-    { id: 5, nama: "Baso Urat + Babat", harga: 15000 },
-    { id: 6, nama: "Baso Urat + Kikil", harga: 15000 },
+    { id: 3, nama: "Bakso Urat + Ceker", harga: 15000 },
+    { id: 4, nama: "Bakso Urat + Cincang", harga: 15000 },
+    { id: 5, nama: "Bakso Urat + Babat", harga: 15000 },
+    { id: 6, nama: "Bakso Urat + Kikil", harga: 15000 },
     { id: 7, nama: "Bakso Isi Cincang", harga: 15000 },
     { id: 8, nama: "Bakso Iga", harga: 20000 },
     { id: 9, nama: "Air Mineral", harga: 5000 },
@@ -342,7 +342,8 @@ function cetakStruk() {
 
     const nama = document.getElementById("namaPelanggan")
         .value.trim();
-        
+     const catatan = document.getElementById("Catatan")
+        .value.trim();
 
     const total = hitungTotal();
 
@@ -379,6 +380,17 @@ function cetakStruk() {
         '"': "&quot;",
         "'": "&#39;"
     })[karakter]);
+
+        // Mengamankan catatan
+
+    const Catatan = teks => teks.replace(/[&<>"']/g, karakter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[karakter]);
+
 
     let isiStruk = "";
 
@@ -479,7 +491,7 @@ function cetakStruk() {
 
         <body>
 
-            <h2>🍜BASO PESONA TIGA PUTRI</h2>
+            <h2>🍜BAKSO PESONA TIGA PUTRI</h2>
 
             <p>Lezat Rasanya, Istimewa Nikmatnya</p>
 
@@ -495,7 +507,7 @@ function cetakStruk() {
 
             <p>Nama Pelanggan: ${aman(nama)}</p>
 
-            <p>Catatan: ${aman(nama)}</p>
+            <p>Catatan: ${aman(catatan ||"-")}</p>
 
             <p>${tanggal} WIB</p>
 
@@ -539,7 +551,7 @@ function cetakStruk() {
     pesanan = {};
 
     document.getElementById("namaPelanggan").value = "";
-
+    document.getElementById("Catatan").value = "";
     tampilkanMenu();
 
     hitungTotal();
