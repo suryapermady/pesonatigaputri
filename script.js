@@ -298,7 +298,7 @@ function resetPesanan() {
 // ==========================================
 
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKbGEUKruHFW8M2llCXSYjO5dF8WvIoA8g74d4JgjYSoEzAjpR66zI80jhArD82IFE/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyN1R88_zFHufXGNjb30_gBIEo20VZ1rlY55hwSnPl6ip4GrcWCMyQ21jbpUYbvehbtdg/exec";
 
 async function simpanPesanan() {
 
