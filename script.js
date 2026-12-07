@@ -26,7 +26,7 @@ const menu = [
     { id: 11, nama: "Jus Alpukat", harga: 10000 },
     { id: 12, nama: "Pop Ice", harga: 5000 },
     { id: 13, nama: "Kopi", harga: 4000 },
-    { id: 14, nama: "Teh Botol make es", harga: 6000 }
+    { id: 14, nama: "Teh Botol pake es", harga: 6000 }
 ];
 
 // MENYIMPAN PESANAN
@@ -287,7 +287,7 @@ function resetPesanan() {
     pesanan = {};
 
     document.getElementById("namaPelanggan").value = "";
-
+    document.getElementById("Catatan").value = "";
     tampilkanMenu();
 
     hitungTotal();
@@ -308,7 +308,8 @@ async function simpanPesanan() {
     rincianPesanan: document.getElementById("rincianPesanan").value,
     totalHarga: document.getElementById("totalHarga").value,
     jam: document.getElementById("jam").value,
-    tanggal: document.getElementById("tanggal").value
+    tanggal: document.getElementById("tanggal").value,
+    catatan: document.getElementById("Catatan").value,
   };
 
 
@@ -341,6 +342,7 @@ function cetakStruk() {
 
     const nama = document.getElementById("namaPelanggan")
         .value.trim();
+        
 
     const total = hitungTotal();
 
@@ -492,6 +494,8 @@ function cetakStruk() {
             </div>
 
             <p>Nama Pelanggan: ${aman(nama)}</p>
+
+            <p>Catatan: ${aman(nama)}</p>
 
             <p>${tanggal} WIB</p>
 
