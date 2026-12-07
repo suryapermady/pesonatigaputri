@@ -491,7 +491,7 @@ function cetakStruk() {
 
         <body>
 
-            <h2>🍜BAKSO PESONA TIGA PUTRI</h2>
+            <h2>🍜MIE BAKSO PESONA TIGA PUTRI</h2>
 
             <p>Lezat Rasanya, Istimewa Nikmatnya</p>
 
