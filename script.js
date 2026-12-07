@@ -1,469 +1,557 @@
 
-/* =====================================
-   BASO PESONA TIGA PUTRI
-   DESAIN WEBSITE KASIR
-===================================== */
+// ==========================================
+// BASO PESONA TIGA PUTRI
+// SISTEM KASIR DAN PEMESANAN
+// ==========================================
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+// ALAMAT KEDAI
+// Ganti alamat di bawah dengan alamat asli kedai.
+
+const alamatKedai =
+    "Jl. Raya Pemda, Sukamulya, Kec. Singaparna,  Kabupaten Tasikmalaya, Jawa Barat 46416";
+
+// DAFTAR MENU DAN HARGA
+
+const menu = [
+    { id: 1, nama: "Bakso Urat Biasa", harga: 12000 },
+    { id: 2, nama: "Bakso Urat Double", harga: 17000 },
+    { id: 3, nama: "Baso Urat + Ceker", harga: 15000 },
+    { id: 4, nama: "Baso Urat + Cincang", harga: 15000 },
+    { id: 5, nama: "Baso Urat + Babat", harga: 15000 },
+    { id: 6, nama: "Baso Urat + Kikil", harga: 15000 },
+    { id: 7, nama: "Bakso Isi Cincang", harga: 15000 },
+    { id: 8, nama: "Bakso Iga", harga: 20000 },
+    { id: 9, nama: "Air Mineral", harga: 5000 },
+    { id: 10, nama: "Es Jeruk", harga: 7000 },
+    { id: 11, nama: "Jus Alpukat", harga: 10000 },
+    { id: 12, nama: "Pop Ice", harga: 5000 },
+    { id: 13, nama: "Kopi", harga: 4000 },
+    { id: 14, nama: "Teh Botol pake es", harga: 6000 }
+];
+
+// MENYIMPAN PESANAN
+
+let pesanan = {};
+
+// ==========================================
+// FORMAT RUPIAH
+// ==========================================
+
+function rupiah(angka) {
+
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(angka);
+
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f4f4;
-    color: #292929;
-}
+// ==========================================
+// ALAMAT KEDAI
+// ==========================================
 
-/* HEADER KEDAI */
+document.getElementById("alamatKedai").textContent =
+    alamatKedai;
 
-.header {
-    position: relative;
+// ==========================================
+// NOMOR ANTRIAN OTOMATIS
+// ==========================================
 
-    background: linear-gradient(
-        135deg,
-        #650000,
-        #a80000,
-        #e32626
+// Nomor antrean tersimpan di browser
+
+let nomorAntrian = Number(
+    localStorage.getItem("nomorAntrian")
+) || 1;
+
+// Tampilkan nomor antrean
+
+function tampilkanAntrian() {
+
+    document.getElementById("nomorAntrian").textContent =
+        "#" + nomorAntrian;
+
+    localStorage.setItem(
+        "nomorAntrian",
+        nomorAntrian
     );
 
-    color: white;
-    text-align: center;
-    padding: 35px 15px;
-
-    border-bottom: 6px solid #ffc107;
 }
 
-.logo {
-    font-size: 55px;
-    margin-bottom: 10px;
-}
+// Reset nomor antrean
 
-.header h1 {
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
+function resetAntrian() {
 
-.slogan {
-    margin: 12px 0 15px;
-    font-size: 16px;
-}
-
-/* NOMOR ANTRIAN POJOK KIRI ATAS */
-
-.antrian-box {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-
-    width: 145px;
-    padding: 12px 8px;
-
-    background: white;
-    color: #850000;
-
-    border: 2px solid #ffc107;
-    border-radius: 12px;
-
-    text-align: center;
-
-    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
-}
-
-.antrian-box span {
-    display: block;
-    font-size: 10px;
-    font-weight: bold;
-}
-
-.antrian-box h2 {
-    font-size: 32px;
-    margin: 5px 0;
-    color: #a00000;
-}
-
-.antrian-box button {
-    background: #a00000;
-    color: white;
-    border: none;
-    padding: 7px 8px;
-    border-radius: 6px;
-    font-size: 10px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.antrian-box button:hover {
-    background: #650000;
-}
-
-/* ALAMAT KEDAI */
-
-.alamat {
-    max-width: 600px;
-    margin: 15px auto 18px;
-    padding: 12px 15px;
-
-    background: rgba(0,0,0,0.20);
-
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 10px;
-}
-
-.alamat span {
-    display: block;
-    color: #ffdc60;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
-
-.alamat p {
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* JAM DAN TANGGAL DI BAWAH */
-
-.waktu-container {
-    display: inline-block;
-
-    min-width: 260px;
-
-    background: rgba(0,0,0,0.25);
-
-    border: 1px solid rgba(255,255,255,0.4);
-
-    padding: 14px 25px;
-
-    border-radius: 12px;
-    margin-top: 5px;
-}
-
-#jam {
-    color: #ffdc60;
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-#tanggal {
-    color: white;
-    font-size: 14px;
-    margin-top: 8px;
-}
-
-/* SELAMAT DATANG */
-
-.welcome {
-    display: table;
-    margin: 17px auto 0;
-
-    background: #ffc107;
-    color: #650000;
-
-    padding: 10px 20px;
-
-    border-radius: 30px;
-
-    font-size: 12px;
-    font-weight: bold;
-}
-
-/* CONTAINER */
-
-.container {
-    max-width: 850px;
-    margin: 30px auto;
-    padding: 0 15px;
-}
-
-/* CARD */
-
-.card {
-    background: white;
-    padding: 25px;
-    margin-bottom: 25px;
-
-    border-radius: 15px;
-
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-}
-
-.card h2 {
-    color: #a00000;
-    font-size: 20px;
-
-    border-bottom: 2px solid #eee;
-
-    padding-bottom: 15px;
-    margin-bottom: 20px;
-}
-
-/* DATA PELANGGAN */
-
-label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-
-    border: 2px solid #ddd;
-    border-radius: 8px;
-
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #a00000;
-}
-
-/* DAFTAR MENU */
-
-.menu-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 12px;
-    padding: 16px 5px;
-
-    border-bottom: 1px solid #eee;
-}
-
-.menu-info h3 {
-    font-size: 16px;
-    margin-bottom: 7px;
-}
-
-.menu-info p {
-    color: #b00000;
-    font-weight: bold;
-}
-
-/* TOMBOL TAMBAH DAN KURANG */
-
-.jumlah {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.jumlah button {
-    width: 36px;
-    height: 36px;
-
-    border: none;
-
-    background: #a00000;
-    color: white;
-
-    font-size: 22px;
-    font-weight: bold;
-
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.jumlah button:hover {
-    background: #650000;
-}
-
-.jumlah span {
-    font-size: 18px;
-    font-weight: bold;
-
-    min-width: 20px;
-    text-align: center;
-}
-
-/* RINCIAN PESANAN */
-
-.rincian-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 10px;
-    padding: 13px 0;
-
-    border-bottom: 1px dashed #ddd;
-}
-
-.rincian-item small {
-    display: block;
-    color: #777;
-    margin-top: 5px;
-}
-
-.rincian-item strong:last-child {
-    color: #a00000;
-}
-
-.kosong {
-    text-align: center;
-    color: #888;
-    padding: 20px;
-}
-
-/* TOTAL PEMBAYARAN */
-
-.total {
-    background: linear-gradient(
-        135deg,
-        #650000,
-        #b00000
+    const konfirmasi = confirm(
+        "Apakah Anda yakin ingin mereset antrean menjadi #1?"
     );
 
-    color: white;
+    if (!konfirmasi) return;
 
-    padding: 25px;
-    margin-top: 25px;
+    nomorAntrian = 1;
 
-    text-align: center;
-    border-radius: 12px;
+    tampilkanAntrian();
+
+    alert("Nomor antrean berhasil direset!");
+
 }
 
-.total p {
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 12px;
+// ==========================================
+// JAM, TANGGAL, BULAN DAN TAHUN OTOMATIS
+// ==========================================
+
+function updateWaktu() {
+
+    const sekarang = new Date();
+
+    const jam = sekarang.toLocaleTimeString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    });
+
+    const tanggal = sekarang.toLocaleDateString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    document.getElementById("jam").textContent =
+        jam + " WIB";
+
+    document.getElementById("tanggal").textContent =
+        tanggal;
+
 }
 
-.total h1 {
-    color: #ffdc60;
-    font-size: 30px;
+// Jalankan jam setiap detik
+
+updateWaktu();
+
+setInterval(updateWaktu, 1000);
+
+// ==========================================
+// MENAMPILKAN DAFTAR MENU
+// ==========================================
+
+function tampilkanMenu() {
+
+    const daftarMenu =
+        document.getElementById("daftarMenu");
+
+    daftarMenu.innerHTML = "";
+
+    menu.forEach(item => {
+
+        const jumlah = pesanan[item.id] || 0;
+
+        daftarMenu.innerHTML += `
+
+            <div class="menu-item">
+
+                <div class="menu-info">
+
+                    <h3>${item.nama}</h3>
+
+                    <p>${rupiah(item.harga)}</p>
+
+                </div>
+
+                <div class="jumlah">
+
+                    <button
+                        onclick="ubahJumlah(${item.id}, -1)">
+                        −
+                    </button>
+
+                    <span>${jumlah}</span>
+
+                    <button
+                        onclick="ubahJumlah(${item.id}, 1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
 }
 
-/* TOMBOL RESET DAN CETAK */
+// ==========================================
+// TAMBAH DAN KURANG JUMLAH PESANAN
+// ==========================================
 
-.tombol {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
+function ubahJumlah(id, perubahan) {
+
+    const jumlahSekarang = pesanan[id] || 0;
+
+    const jumlahBaru = jumlahSekarang + perubahan;
+
+    if (jumlahBaru < 0) return;
+
+    if (jumlahBaru === 0) {
+
+        delete pesanan[id];
+
+    } else {
+
+        pesanan[id] = jumlahBaru;
+
+    }
+
+    tampilkanMenu();
+
+    hitungTotal();
+
 }
 
-.tombol button {
-    flex: 1;
+// ==========================================
+// MENGHITUNG TOTAL HARGA OTOMATIS
+// ==========================================
 
-    padding: 15px;
+function hitungTotal() {
 
-    border: none;
-    border-radius: 8px;
+    const rincian =
+        document.getElementById("rincianPesanan");
 
-    color: white;
-    font-weight: bold;
+    let total = 0;
 
-    cursor: pointer;
-    font-size: 14px;
+    let html = "";
+
+    menu.forEach(item => {
+
+        const jumlah = pesanan[item.id] || 0;
+
+        if (jumlah > 0) {
+
+            const subtotal = jumlah * item.harga;
+
+            total += subtotal;
+
+            html += `
+
+                <div class="rincian-item">
+
+                    <div>
+
+                        <strong>${item.nama}</strong>
+
+                        <small>
+                            ${jumlah} x ${rupiah(item.harga)}
+                        </small>
+
+                    </div>
+
+                    <strong>
+                        ${rupiah(subtotal)}
+                    </strong>
+
+                </div>
+
+            `;
+
+        }
+
+    });
+
+    rincian.innerHTML = html ||
+        '<p class="kosong">Belum ada pesanan.</p>';
+
+    document.getElementById("totalHarga").textContent =
+        rupiah(total);
+
+    return total;
+
 }
 
-.btn-reset {
-    background: #555;
+// ==========================================
+// RESET PESANAN
+// ==========================================
+
+function resetPesanan() {
+
+    const konfirmasi = confirm(
+        "Yakin ingin menghapus semua pesanan?"
+    );
+
+    if (!konfirmasi) return;
+
+    pesanan = {};
+
+    document.getElementById("namaPelanggan").value = "";
+    document.getElementById("Catatan").value = "";
+    tampilkanMenu();
+
+    hitungTotal();
+
+}
+// ==========================================
+// SIMPAN PESANAN
+// ==========================================
+
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKbGEUKruHFW8M2llCXSYjO5dF8WvIoA8g74d4JgjYSoEzAjpR66zI80jhArD82IFE/exec";
+
+async function simpanPesanan() {
+
+  const data = {
+    nama: document.getElementById("namaPelanggan").value,
+    menu: document.getElementById("daftarMenu").value,
+    rincianPesanan: document.getElementById("rincianPesanan").value,
+    totalHarga: document.getElementById("totalHarga").value,
+    jam: document.getElementById("jam").value,
+    tanggal: document.getElementById("tanggal").value,
+    catatan: document.getElementById("Catatan").value,
+  };
+
+
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
+    });
+
+    alert("Pesanan dikirim. Periksa Google Sheets!");
+    
+  } catch (error) {
+    alert("Gagal mengirim pesanan!");
+    console.error(error);
+  }
 }
 
-.btn-simpan {
-    background: #5900ff;
+
+
+// ==========================================
+// CETAK STRUK PEMBAYARAN
+// ==========================================
+
+function cetakStruk() {
+
+    const nama = document.getElementById("namaPelanggan")
+        .value.trim();
+        
+
+    const total = hitungTotal();
+
+    if (!nama) {
+
+        alert("Silakan masukkan nama pelanggan!");
+
+        return;
+
+    }
+
+    if (total === 0) {
+
+        alert("Silakan pilih menu terlebih dahulu!");
+
+        return;
+
+    }
+
+    const sekarang = new Date();
+
+    const tanggal = sekarang.toLocaleString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        dateStyle: "full",
+        timeStyle: "medium"
+    });
+
+    // Mengamankan nama pelanggan
+
+    const aman = teks => teks.replace(/[&<>"']/g, karakter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[karakter]);
+
+    let isiStruk = "";
+
+    menu.forEach(item => {
+
+        const jumlah = pesanan[item.id] || 0;
+
+        if (jumlah > 0) {
+
+            isiStruk += `
+
+                <div class="item">
+
+                    <span>
+                        ${item.nama} (${jumlah}x)
+                    </span>
+
+                    <span>
+                        ${rupiah(jumlah * item.harga)}
+                    </span>
+
+                </div>
+
+            `;
+
+        }
+
+    });
+
+    const antrianSaatIni = nomorAntrian;
+
+    const jendela = window.open(
+        "",
+        "_blank",
+        "width=450,height=700"
+    );
+
+    if (!jendela) {
+
+        alert("Izinkan pop-up browser untuk mencetak struk.");
+
+        return;
+
+    }
+
+    jendela.document.write(`
+
+        <!DOCTYPE html>
+
+        <html lang="id">
+
+        <head>
+
+            <meta charset="UTF-8">
+
+            <title>Struk Pembayaran</title>
+
+            <style>
+
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 20px;
+                }
+
+                h2, p {
+                    text-align: center;
+                }
+
+                .antrian {
+                    text-align: center;
+                    font-size: 30px;
+                    font-weight: bold;
+                    color: #a00000;
+                    margin: 15px;
+                }
+
+                .alamat {
+                    font-size: 12px;
+                    text-align: center;
+                }
+
+                .item {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 10px;
+                    margin: 12px 0;
+                }
+
+                .total {
+                    border-top: 1px dashed black;
+                    padding-top: 15px;
+                    font-weight: bold;
+                }
+
+            </style>
+
+        </head>
+
+        <body>
+
+            <h2>🍜BASO PESONA TIGA PUTRI</h2>
+
+            <p>Lezat Rasanya, Istimewa Nikmatnya</p>
+
+            <p class="alamat">
+                ${alamatKedai}
+            </p>
+
+            <hr>
+
+            <div class="antrian">
+                ANTRIAN #${antrianSaatIni}
+            </div>
+
+            <p>Nama Pelanggan: ${aman(nama)}</p>
+
+            <p>Catatan: ${aman(nama)}</p>
+
+            <p>${tanggal} WIB</p>
+
+            <hr>
+
+            ${isiStruk}
+
+            <div class="total">
+
+                <h2>TOTAL: ${rupiah(total)}</h2>
+
+            </div>
+            <p>ꜱɪʟᴀᴋᴀɴ ʙᴀᴡᴀ ꜱᴛʀᴜᴋ ᴜɴᴛᴜᴋ ᴍᴇʟᴀᴋᴜᴋᴀɴ ᴘᴇᴍʙᴀʏᴀʀᴀɴ
+            <p>Menerima pesanan : 📞 +62 823-1926-1283</p>
+            <p>Terima kasih telah menikmatinya ❤️</p>
+
+            <script>
+
+                window.onload = function() {
+                    window.print();
+                };
+
+            <\/script>
+
+        </body>
+
+        </html>
+
+    `);
+
+    jendela.document.close();
+
+    // Naikkan antrean setelah jendela struk berhasil dibuka
+
+    nomorAntrian++;
+
+    tampilkanAntrian();
+
+    // Kosongkan pesanan untuk pelanggan berikutnya
+
+    pesanan = {};
+
+    document.getElementById("namaPelanggan").value = "";
+
+    tampilkanMenu();
+
+    hitungTotal();
+
 }
 
-.btn-cetak {
-    background: #f30000;
-}
+// ==========================================
+// JALANKAN WEBSITE
+// ==========================================
 
+tampilkanAntrian();
 
-.btn-reset:hover {
-    background: #333;
-}
+tampilkanMenu();
 
-.btn-cetak:hover {
-    background: #650000;
-}
-
-/* FOOTER */
-
-footer {
-    background: #222;
-    color: white;
-
-    text-align: center;
-
-    padding: 25px 10px;
-
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-/* TAMPILAN HP */
-
-@media screen and (max-width: 600px) {
-
-    .header {
-        padding-top: 125px;
-    }
-
-    .antrian-box {
-        top: 12px;
-        left: 12px;
-        width: 130px;
-    }
-
-    .header h1 {
-        font-size: 22px;
-    }
-
-    .header p {
-        font-size: 14px;
-    }
-
-    .alamat {
-        margin-top: 15px;
-    }
-
-    .alamat p {
-        font-size: 12px;
-    }
-
-    .card {
-        padding: 18px;
-    }
-
-    .card h2 {
-        font-size: 17px;
-    }
-
-    .menu-info h3 {
-        font-size: 14px;
-    }
-
-    .jumlah {
-        gap: 7px;
-    }
-
-    .jumlah button {
-        width: 32px;
-        height: 32px;
-    }
-
-    .tombol {
-        flex-direction: column;
-    }
-
-    .total h1 {
-        font-size: 24px;
-    }
-
-    #jam {
-        font-size: 24px;
-    }
-
-    #tanggal {
-        font-size: 12px;
-    }
-}
+hitungTotal();
