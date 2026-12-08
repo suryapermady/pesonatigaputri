@@ -298,21 +298,35 @@ function resetPesanan() {
 // ==========================================
 
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyN1R88_zFHufXGNjb30_gBIEo20VZ1rlY55hwSnPl6ip4GrcWCMyQ21jbpUYbvehbtdg/exec";
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyguwD7pwxq-ARjVubPffGRMMA9wZVRMId7QUBF7AIbBZKhM8e-twyflWXcioRSqTLJPw/exec";
 
 async function simpanPesanan() {
 
   const data = {
+    antrian: nomorAntrian,
     nama: document.getElementById("namaPelanggan").value,
-    menu: document.getElementById("daftarMenu").value,
-    rincianPesanan: document.getElementById("rincianPesanan").value,
-    totalHarga: document.getElementById("totalHarga").value,
-    jam: document.getElementById("jam").value,
-    tanggal: document.getElementById("tanggal").value,
-    catatan: document.getElementById("Catatan").value,
+
+    items: daftarPesanan.map(item => ({
+      name: item.nama,
+      quantity: item.jumlah,
+      price: item.harga
+    })),
+
+    total: totalHarga,
+    pembayaran: document.getElementById("metodePembayaran").value,
+    catatan: document.getElementById("catatan").value
   };
 
+  if (!data.nama) {
+    alert("Nama pelanggan harus diisi!");
+    return;
+  }
 
+  if (!data.items.length) {
+    alert("Silakan pilih menu terlebih dahulu!");
+    return;
+  }
 
   try {
     await fetch(SCRIPT_URL, {
@@ -324,13 +338,14 @@ async function simpanPesanan() {
       body: JSON.stringify(data)
     });
 
-    alert("Pesanan dikirim. Periksa Google Sheets!");
-    
+    alert("Pesanan dikirim ke Google Spreadsheet!");
+
   } catch (error) {
-    alert("Gagal mengirim pesanan!");
     console.error(error);
+    alert("Gagal mengirim pesanan!");
   }
 }
+
 
 
 
